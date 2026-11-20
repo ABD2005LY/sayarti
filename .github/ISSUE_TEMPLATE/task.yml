@@ -1,0 +1,41 @@
+name: Task
+description: A unit of planned work linked to a requirement
+title: "[T-NNN] "
+labels: ["type: feature"]
+body:
+  - type: input
+    id: requirement
+    attributes:
+      label: Requirement ID
+      description: From docs/02-requirements.md (for example MAINT-03). Write "none" for process tasks.
+      placeholder: MAINT-03
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: What this task delivers and why.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Testable conditions, ideally Given / When / Then.
+      value: |
+        - [ ] Given ..., when ..., then ...
+    validations:
+      required: true
+  - type: textarea
+    id: plan
+    attributes:
+      label: Plan
+      description: Files and interfaces to create or change, per layer.
+  - type: dropdown
+    id: ai
+    attributes:
+      label: AI assistance planned?
+      options:
+        - "No"
+        - "Yes (add the ai-assisted label and log it in docs/ai-log.md)"

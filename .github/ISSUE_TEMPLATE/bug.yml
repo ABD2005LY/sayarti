@@ -1,0 +1,29 @@
+name: Bug report
+description: Something does not work as specified
+title: "[Bug] "
+labels: ["type: bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      value: |
+        1.
+        2.
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device, Android version, app version
+  - type: input
+    id: requirement
+    attributes:
+      label: Related requirement ID
