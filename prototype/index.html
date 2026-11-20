@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sayarti Prototype</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Interactive prototype of Sayarti, a car maintenance tracker. Every screen is explained, and a mock backend shows how data is fetched, cached and synced.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Saira+Semi+Condensed:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M15 49A24 24 0 1 1 49 49" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+        <g class="needle"><path d="M32 32V13" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round"/></g>
+        <circle cx="32" cy="32" r="5" fill="currentColor"/>
+      </svg>
+      <div class="brand-text">
+        <strong class="brand-name">Sayarti <span lang="ar">سيارتي</span></strong>
+        <span class="brand-sub" data-t="top.subtitle"></span>
+      </div>
+    </div>
+    <nav class="tour" id="tour">
+      <button type="button" class="btn-ghost" id="tourPrev" data-t="top.back"></button>
+      <span class="tour-step" id="tourStep" aria-live="polite"></span>
+      <button type="button" class="btn-solid" id="tourNext" data-t="top.next"></button>
+    </nav>
+    <div class="controls">
+      <div class="seg" role="group" id="langSeg" aria-label="Language / اللغة">
+        <button type="button" data-lang="ar" lang="ar">عربي</button>
+        <button type="button" data-lang="en" lang="en">EN</button>
+      </div>
+      <div class="seg" role="group" id="themeSeg">
+        <button type="button" data-theme-set="auto" data-t="theme.auto"></button>
+        <button type="button" data-theme-set="light" data-t="theme.light"></button>
+        <button type="button" data-theme-set="dark" data-t="theme.dark"></button>
+      </div>
+      <button type="button" class="btn-ghost" id="resetData" data-t="top.reset"></button>
+    </div>
+  </header>
+
+  <main class="stage">
+    <aside class="panel guide" id="guide"></aside>
+    <section class="device-wrap" id="deviceWrap">
+      <div class="phone" id="phone">
+        <div class="statusbar" aria-hidden="true">
+          <span class="sb-time" id="sbTime">9:41</span>
+          <span class="sb-notch"></span>
+          <span class="sb-icons" id="sbIcons"></span>
+        </div>
+        <div class="screen-host" id="host"></div>
+        <div class="overlay-layer" id="overlay"></div>
+      </div>
+      <div class="spots" id="spots"></div>
+    </section>
+    <aside class="panel network" id="network"></aside>
+  </main>
+</div>
+
+<script src="js/i18n.js"></script>
+<script src="js/domain.js"></script>
+<script src="js/data.js"></script>
+<script src="js/screens.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
