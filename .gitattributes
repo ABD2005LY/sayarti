@@ -1,0 +1,11 @@
+# Store text with LF in the repository so CI on Linux (dart format) sees the same bytes as Windows.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.pdf binary
+*.jar binary
+*.keystore binary
+*.jks binary
+gradlew.bat text eol=crlf
+*.bat text eol=crlf

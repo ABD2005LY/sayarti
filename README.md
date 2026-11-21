@@ -135,4 +135,4 @@ The prototype needs no setup: open `prototype/index.html` in a browser.
 
 ## Status
 
-Sprint 1 (foundation) in progress. See the [project plan](docs/05-project-plan.md) and the [latest journal entry](docs/journal/).
+Sprint 1 (foundation) in progress: the app builds and connects to Firebase, and the first business rule (next-service calculation) is implemented with 26 passing tests. See the [project plan](docs/05-project-plan.md) and the [latest journal entry](docs/journal/).

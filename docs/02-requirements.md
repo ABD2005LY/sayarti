@@ -89,6 +89,6 @@ Filled in as each requirement is implemented: requirement → spec → GitHub is
 
 | Requirement | Spec | Issue | Code | Tests | Status |
 |---|---|---|---|---|---|
-| MAINT-03 | [spec](specs/MAINT-03-next-service-calculation.md) | see board | `lib/features/maintenance/domain/` | `test/features/maintenance/domain/` | in progress |
-| MAINT-04 | [spec](specs/MAINT-03-next-service-calculation.md#odometer-estimate) | see board | `lib/features/maintenance/domain/` | `test/features/maintenance/domain/` | in progress |
+| MAINT-03 | [spec](specs/MAINT-03-next-service-calculation.md) | #9 | `lib/features/maintenance/domain/` | `test/features/maintenance/domain/` (22 tests) | domain done |
+| MAINT-04 | [spec](specs/MAINT-03-next-service-calculation.md#odometer-estimate) | #9 | `lib/features/maintenance/domain/usecases/estimate_odometer.dart` | `estimate_odometer_test.dart` (4 tests) | domain done |
 | All others | – | – | – | – | planned |
