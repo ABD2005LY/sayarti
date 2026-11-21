@@ -13,6 +13,7 @@ environment:
 # Packages are added by the task that first needs them (ADR-0004), so every
 # dependency in this file has a reason in the history.
 dependencies:
+  firebase_core: 5.2.0
   flutter:
     sdk: flutter
   material_ui: ^1.11.1
