@@ -12,3 +12,5 @@ The proposal (Section 13) commits to disclosing every use of AI assistance. This
 | 2026-11-02 | Proposal PDFs | Print layout and the Arabic translation | Removed the advisor and email fields; set the faculty and university; requested the Arabic version; reviewed both files. |
 | 2026-11-20 | Research phase | Four cited research reports written by four parallel agents (R1–R4) | Defined the four questions; reviewed each report; accepted findings into ADR-0003, 0005, 0006, 0007. |
 | 2026-11-20 | Repository foundation | Documentation set (vision, requirements, architecture, plan, method), ADRs, templates | Reviewed and approved the structure; kept the folder names promised in the proposal. |
+| 2026-11-20 | Next-service rule (MAINT-03/04) | Tests from the spec's acceptance criteria, then the domain code | Intervals taken from the approved proposal; tests and code reviewed in the first pull request. |
+| 2026-11-21 | Scaffold, Firebase, CI | Scaffold commands, lint fixes, Firebase options generator, CI workflow, task notes T-008 to T-010 | Reviews the first pull request before it is merged. |

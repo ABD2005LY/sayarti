@@ -11,8 +11,8 @@ Template: [`_template.md`](_template.md).
 | [T-003](T-003-interactive-prototype.md) | Interactive prototype | Proposal | 2026-11-01 – 02 | done |
 | [T-004](T-004-proposal-pdfs.md) | Proposal PDFs (EN, AR) | Proposal | 2026-11-02 | done |
 | [T-005](T-005-research-phase.md) | Research phase (R1–R4) | 1 | 2026-11-20 | done |
-| [T-006](T-006-toolchain-and-firebase.md) | Toolchain upgrade and Firebase project | 1 | 2026-11-20 | done |
+| [T-006](T-006-toolchain-and-firebase.md) | Toolchain upgrade and Firebase project | 1 | 2026-11-20 – 21 | done |
 | [T-007](T-007-repository-foundation.md) | Repository and documentation foundation | 1 | 2026-11-20 | done |
-| [T-008](T-008-flutter-scaffold.md) | Flutter scaffold with Clean Architecture | 1 | 2026-11-20 | in progress |
-| [T-009](T-009-next-service-calculation.md) | Next-service calculation with tests (MAINT-03/04) | 1 | 2026-11-20 | in progress |
-| [T-010](T-010-ci-workflow.md) | CI workflow | 1 | 2026-11-20 | in progress |
+| [T-008](T-008-flutter-scaffold.md) | Flutter scaffold with Clean Architecture | 1 | 2026-11-21 | done |
+| [T-009](T-009-next-service-calculation.md) | Next-service calculation with tests (MAINT-03/04) | 1 | 2026-11-20 – 21 | done |
+| [T-010](T-010-ci-workflow.md) | CI workflow | 1 | 2026-11-20 – 21 | done |

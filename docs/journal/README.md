@@ -13,4 +13,5 @@ One file per working day, written the same day. Each entry follows the same stru
 |---|---|---|
 | [2026-11-01](2026-11-01.md) | Proposal | Idea chosen; proposal drafted on the course template; prototype started |
 | [2026-11-02](2026-11-02.md) | Proposal | Prototype finished and refined; proposal PDFs in English and Arabic |
-| [2026-11-20](2026-11-20.md) | 1 | Research phase (4 parallel questions); repository, docs, Firebase project, Flutter scaffold, first domain rule, CI |
+| [2026-11-20](2026-11-20.md) | 1 | Research phase (4 parallel questions); repository, docs, project management, Firebase project; first domain rule drafted test-first |
+| [2026-11-21](2026-11-21.md) | 1 | Flutter scaffold; first domain rule red then green (26 tests); Firebase connected; CI; first pull request |
