@@ -1,0 +1,26 @@
+name: sayarti
+description: "Sayarti: a car-maintenance tracker with smart reminders and workshop QR logging."
+publish_to: "none"
+
+# Bumped by release-please from Conventional Commits (ADR-0005).
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.14.0
+  # Keep in step with FLUTTER_VERSION in .github/workflows/ci.yml (ADR-0008).
+  flutter: ^3.50.1
+
+# Packages are added by the task that first needs them (ADR-0004), so every
+# dependency in this file has a reason in the history.
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.11.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  very_good_analysis: ^11.0.0
+
+flutter:
+  uses-material-design: true

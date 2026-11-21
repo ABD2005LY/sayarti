@@ -1,0 +1,13 @@
+# Strict lints from Very Good Ventures; CI runs `flutter analyze --fatal-infos`,
+# so every info-level issue blocks a merge (ADR-0004, ADR-0005).
+include: package:very_good_analysis/analysis_options.yaml
+
+analyzer:
+  exclude:
+    - build/**
+    - android/**
+    - ios/**
+    - "**/*.g.dart"
+    - "**/*.freezed.dart"
+    - lib/l10n/**
+    - lib/firebase_options.dart
