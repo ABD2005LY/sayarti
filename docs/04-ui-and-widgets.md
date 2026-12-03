@@ -24,22 +24,22 @@ flowchart TB
     end
 ```
 
-| Screen | Requirement | Prototype | Flutter status |
+| Screen | Requirement | Prototype | Flutter status (3 Dec, Milestone 2) |
 |---|---|---|---|
-| Splash | – | yes | planned |
-| Onboarding | – | yes | planned |
-| Sign in / Sign up | AUTH-01..03 | yes | planned |
-| Choose role | AUTH-04 | yes | planned |
-| Garage | CAR-03 | yes | planned |
-| Add car | CAR-01 | yes | planned |
-| Car details | CAR-02, MAINT-02 | yes | planned |
-| Add service | MAINT-01, MAINT-03 | yes | planned |
-| Show QR | WS-01 | yes | planned |
-| Workshop today | WS-03 | yes | planned |
-| Scan QR | WS-02 | yes | planned |
-| Reminders | REM-01..03 | yes | planned |
-| Reports | REP-01, REP-02 | yes | planned |
-| Profile and settings | SET-01, SET-02 | yes | planned |
+| Splash | – | yes | done with mock data · `splash_screen.dart` |
+| Onboarding | – | yes | done with mock data · `onboarding_screen.dart` |
+| Sign in / Sign up | AUTH-01..03 | yes | done with mock data · `sign_in_screen.dart` |
+| Choose role | AUTH-04 | yes | done with mock data · `role_screen.dart` |
+| Garage | CAR-03 | yes | done with mock data · `garage_screen.dart` |
+| Add car | CAR-01 | yes | done with mock data · `add_car_screen.dart` |
+| Car details | CAR-02, MAINT-02 | yes | done with mock data · `car_details_screen.dart` |
+| Add service | MAINT-01, MAINT-03 | yes | done with mock data · `add_service_screen.dart` |
+| Show QR | WS-01 | yes | done with mock data · `show_qr_screen.dart` |
+| Workshop today | WS-03 | yes | done with mock data · `workshop_home_screen.dart` |
+| Scan QR | WS-02 | yes | done with mock data · `scan_qr_screen.dart` |
+| Reminders | REM-01..03 | yes | done with mock data · `reminders_screen.dart` |
+| Reports | REP-01, REP-02 | yes | done with mock data · `reports_screen.dart` |
+| Profile and settings | SET-01, SET-02 | yes | done with mock data · `profile_screen.dart` |
 
 ## 4.2 Design system
 
@@ -50,14 +50,41 @@ Carried over from the prototype so the app and the prototype look the same.
 | Brand (seed) | `#0A6B7A` petrol teal | `#4FBECD` | primary actions, active tab |
 | Accent | `#E08A00` amber | `#F2A83C` | floating action button, highlights (the oil-warning lamp) |
 | Good / warning / critical | `#1A7A45` / `#A35F00` / `#BD3128` | `#5BC98D` / `#ECAA45` / `#F27D73` | status pills: on track, due soon, overdue |
-| Typeface | IBM Plex Sans Arabic | same | Arabic and Latin text |
+| Typeface | IBM Plex Sans Arabic (planned; the platform font for now) | same | Arabic and Latin text |
 
 Material 3 `ColorScheme.fromSeed` generates the remaining roles from the brand colour; the status colours are a `ThemeExtension` so widgets read them from the theme, never as literals.
 
-## 4.3 Widget inventory
+## 4.3 Navigation
 
-Filled in as screens are implemented: which Flutter widget is used, where, and why it was chosen over an alternative.
+`go_router` (`lib/core/router/`). The owner's four tabs are a `StatefulShellRoute.indexedStack`, so each tab keeps its own back stack and scroll position. Full-screen forms (add car, add service, show QR) are top-level routes pushed over the tabs. `Routes.redirect` is a pure function of the signed-in user and the path, unit-tested in `test/core/router/routes_test.dart`:
+
+| State | Allowed | Otherwise redirected to |
+|---|---|---|
+| Signed out | splash, onboarding, sign-in | `/sign-in` |
+| Signed in, no role | `/role` | `/role` |
+| Owner | owner tabs and pages | `/garage` |
+| Workshop | `/workshop/*` and the add-service form | `/workshop` |
+
+## 4.4 Widget inventory
+
+Which Flutter widget is used, where, and why it was chosen over an alternative.
 
 | Widget | Where | Why |
 |---|---|---|
-| *(first entries arrive with the app shell in Sprint 2)* | | |
+| `MaterialApp.router` + `GoRouter` | `app.dart` | Declarative routes with redirects driven by the session; deep links later for notifications. |
+| `StatefulShellRoute.indexedStack` + `NavigationBar` | `OwnerShell` | Material 3 bottom navigation that keeps each tab's state, unlike rebuilding a `BottomNavigationBar` body. |
+| `ThemeExtension<StatusColors>` | `core/theme/status_colors.dart` | Status colours for light and dark read from the theme, never as literals. |
+| `AsyncValueView`, `EmptyStateView`, `ErrorStateView` | `core/widgets/state_views.dart` | One place for loading, empty and error states, so every screen shows them the same way. |
+| `PageView` + dots | Onboarding | Swipe between the three pages; RTL reverses the swipe direction automatically. |
+| `SegmentedButton` | Oil type, report period, workshop filter, language, theme | Material 3 control for 2–3 exclusive choices, all visible at once. |
+| `ChoiceChip` | Service type, report car filter, reminder lead days | Wraps onto a second line when there are more choices than fit. |
+| `SwitchListTile` | Notification preferences | A whole row is the touch target (NFR-A11Y-01). |
+| `Form` + `TextFormField` | Sign-in, add car, add service, odometer | Validation messages come from the domain validators (`FieldError`), so the rules live in one place. |
+| `showDatePicker` behind `DateField` | Add car, add service | Localised calendar; read-only field so the keyboard does not open. |
+| `LinearProgressIndicator` (`DueProgressBar`) | Car card, reminders | Progress to the next service, coloured by due level. |
+| `QrImageView` (qr_flutter) | Show QR | Renders the token offline; on a fixed white card so scanners read it in dark mode. |
+| `CustomPainter` (`Viewfinder`) | Scan QR | Camera-style frame until mobile_scanner arrives (T-024). |
+| Bars from `FractionallySizedBox` (`MonthlyBars`) | Reports | Six or twelve bars do not need a chart package. |
+| `SnackBar` with an action | Add service (undo), reminders (snooze), workshop save | Short confirmation with one follow-up action. |
+| `AlertDialog` | Delete account, odometer update, PDF export progress | Confirmation before a destructive or important change. |
+| `EdgeInsetsDirectional`, `AlignmentDirectional` | everywhere | Layout mirrors correctly in Arabic (RTL). |

@@ -1,0 +1,9 @@
+# gen-l10n settings (SET-01). The English file is the template; every key
+# must also exist in app_ar.arb. The generated Dart files are committed so the
+# project builds without running the generator first.
+arb-dir: lib/l10n
+template-arb-file: app_en.arb
+output-localization-file: app_localizations.dart
+output-class: AppLocalizations
+nullable-getter: false
+format: true

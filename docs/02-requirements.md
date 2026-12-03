@@ -85,10 +85,17 @@ Lightweight Software Requirements Specification for a one-developer, one-term pr
 
 ## 2.5 Traceability matrix
 
-Filled in as each requirement is implemented: requirement → spec → GitHub issue → code → tests.
+Filled in as each requirement is implemented: requirement → spec → GitHub issue → code → tests. "UI done (mock data)" means the screens and domain rules work against the in-memory repositories ([ADR-0009](adr/0009-mock-repositories-for-the-ui-milestone.md)); the requirement is `done` when its Firebase data layer and Security Rules tests land.
 
 | Requirement | Spec | Issue | Code | Tests | Status |
 |---|---|---|---|---|---|
 | MAINT-03 | [spec](specs/MAINT-03-next-service-calculation.md) | #9 | `lib/features/maintenance/domain/` | `test/features/maintenance/domain/` (22 tests) | domain done |
 | MAINT-04 | [spec](specs/MAINT-03-next-service-calculation.md#odometer-estimate) | #9 | `lib/features/maintenance/domain/usecases/estimate_odometer.dart` | `estimate_odometer_test.dart` (4 tests) | domain done |
+| AUTH-01..04 | – | #36 | `lib/features/auth/` | `test/features/auth/`, `test/core/router/` | UI done (mock data) |
+| CAR-01..03 | – | #36 | `lib/features/garage/` | `test/features/garage/` | UI done (mock data) |
+| MAINT-01, MAINT-02 | – | #36 | `lib/features/maintenance/` | `test/features/maintenance/` | UI done (mock data) |
+| WS-01..03 | – | #36 | `lib/features/workshop/` | `test/features/workshop/` | UI done (mock data) |
+| REM-01, REM-02 | – | #36 | `lib/features/reminders/` | `test/features/reminders/` | in-app list done; notifications planned |
+| REP-01 | – | #36 | `lib/features/reports/` | `test/features/reports/` | UI done (mock data) |
+| SET-01, SET-02 | – | #36 | `lib/features/settings/`, `lib/l10n/` | `test/features/settings/` | UI done (mock data) |
 | All others | – | – | – | – | planned |

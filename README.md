@@ -46,9 +46,33 @@ In Libya the private car is the main way to get anywhere, yet maintenance is tra
 | **Reports** | Spending per month and per category; service history as PDF when selling the car. |
 | **Arabic first** | Full right-to-left Arabic and English, light and dark. |
 
-## Screens (prototype)
+## Screens
 
-The screens were designed and validated in an interactive prototype before any Flutter code was written. Screenshots of the Flutter app are added at the end of each sprint.
+All 14 screens run in Flutter (Milestone 2, 3 Dec 2026) with demo data, on an Android emulator:
+
+| Garage | Car details | Add service | Show QR |
+|:-:|:-:|:-:|:-:|
+| <img src="docs/assets/screenshots/flutter/en-01-garage.png" width="190"> | <img src="docs/assets/screenshots/flutter/en-02-car-details.png" width="190"> | <img src="docs/assets/screenshots/flutter/en-03-add-service.png" width="190"> | <img src="docs/assets/screenshots/flutter/en-04-show-qr.png" width="190"> |
+| **Reminders** | **Reports** | **Workshop** | **Scan QR** |
+| <img src="docs/assets/screenshots/flutter/en-05-reminders.png" width="190"> | <img src="docs/assets/screenshots/flutter/en-06-reports.png" width="190"> | <img src="docs/assets/screenshots/flutter/en-07-workshop.png" width="190"> | <img src="docs/assets/screenshots/flutter/en-08-scan.png" width="190"> |
+| **Profile** | **Arabic: Garage** | **Arabic: Sign in** | **Arabic: Onboarding** |
+| <img src="docs/assets/screenshots/flutter/en-09-profile.png" width="190"> | <img src="docs/assets/screenshots/flutter/ar-01-garage.png" width="190"> | <img src="docs/assets/screenshots/flutter/ar-02-sign-in.png" width="190"> | <img src="docs/assets/screenshots/flutter/ar-03-onboarding.png" width="190"> |
+
+### Try the demo
+
+The app starts in Arabic; switch to English in **Profile → Language**. Sign in with a demo account: tap **Use** on the sign-in screen, or type it. All demo accounts share the password `demo1234`.
+
+| Account | Role | What to try |
+|---|---|---|
+| `salem@example.com` | Car owner with two cars | Garage → Hyundai Elantra → **Show QR** → **Continue as the workshop (demo)** → **Check** → **Save** → **See it as Salem**: the record appears in the history, added by the workshop. |
+| `hamza@example.com` | Verified workshop | Today's records, customers due soon, scanning a code. |
+| `nour@example.com` | Car owner | A second customer of the workshop. |
+
+The data is demo data kept in memory ([ADR-0009](docs/adr/0009-mock-repositories-for-the-ui-milestone.md)); it resets when the app restarts. The Firebase data layer replaces it next.
+
+### Prototype
+
+The screens were designed and validated in an interactive prototype before any Flutter code was written.
 
 | Garage | Car details | Add service | Show QR |
 |:-:|:-:|:-:|:-:|
@@ -135,4 +159,4 @@ The prototype needs no setup: open `prototype/index.html` in a browser.
 
 ## Status
 
-Sprint 1 (foundation) in progress: the app builds and connects to Firebase, and the first business rule (next-service calculation) is implemented with 26 passing tests. See the [project plan](docs/05-project-plan.md) and the [latest journal entry](docs/journal/).
+**Milestone 2 (midterm, 3 Dec 2026):** every screen of the proposal works in Flutter with demo data. Every link between pages works; the app is available in Arabic and English, in light and dark themes. 107 automated tests pass, including widget tests that walk through the owner and workshop journeys. Next: Firestore Security Rules and the Firebase data layer behind the same repository interfaces (Sprint 2–3). See the [project plan](docs/05-project-plan.md), [task T-035](docs/tasks/T-035-milestone-2-screens.md) and the [latest journal entry](docs/journal/2026-12-03.md).
