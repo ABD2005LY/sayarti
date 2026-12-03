@@ -16,3 +16,4 @@ Template: [`_template.md`](_template.md).
 | [T-008](T-008-flutter-scaffold.md) | Flutter scaffold with Clean Architecture | 1 | 2026-11-21 | done |
 | [T-009](T-009-next-service-calculation.md) | Next-service calculation with tests (MAINT-03/04) | 1 | 2026-11-20 – 21 | done |
 | [T-010](T-010-ci-workflow.md) | CI workflow | 1 | 2026-11-20 – 21 | done |
+| [T-035](T-035-milestone-2-screens.md) | Milestone 2: every screen with mock data and navigation | 2 | 2026-12-03 | done |

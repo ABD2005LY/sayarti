@@ -48,8 +48,8 @@ Milestones are the sprints below, each with its due date.
 | Sprint | Dates | Goal | Requirements | Status |
 |---|---|---|---|---|
 | Proposal | 1 – 2 Nov 2026 | Idea, proposal, interactive prototype | – | done |
-| 1 · Foundation | 8 – 21 Nov | Research, repository, architecture, Firebase project, first CI, first domain rule | MAINT-03, MAINT-04 | in progress |
-| 2 · Backend and auth | 22 Nov – 5 Dec | App shell, localisation, authentication, roles, cars, Security Rules | AUTH-01..04, CAR-01, SET-01 | planned |
+| 1 · Foundation | 8 – 21 Nov | Research, repository, architecture, Firebase project, first CI, first domain rule | MAINT-03, MAINT-04 | done (rules v1 carried over) |
+| 2 · Backend and auth | 22 Nov – 5 Dec | App shell, localisation, authentication, roles, cars, Security Rules; **Milestone 2 (3 Dec): all screens with mock data** | AUTH-01..04, CAR-01, SET-01 | in progress |
 | 3 · Core features | 6 – 26 Dec | Garage, maintenance log, history, odometer | CAR-02, CAR-03, MAINT-01, MAINT-02 | planned |
 | 4 · Integration and offline | 27 Dec – 9 Jan | Workshop QR flow, reminders, notifications, reports | WS-01..03, REM-01..03, NOTIF-01, REP-01 | planned |
 | 5 · Quality | 10 – 23 Jan 2027 | Tests to 75%, usability test, performance, PDF export, privacy | REP-02, SET-02, all NFRs | planned |
@@ -88,7 +88,8 @@ Planned sessions. Each one ends with its own commits and journal entry, so the r
 | Fri 27 Nov | Cars repository and rules tests | CAR-01 |
 | Sat 28 Nov | Add-car screen and validation | CAR-01 |
 | Sun 29 Nov – Wed 2 Dec | Garage dashboard first version; widget tests | CAR-03 |
-| Thu 3 – Sat 5 Dec | Buffer, refactoring, Sprint 2 review and progress report | – |
+| Thu 3 Dec | **Milestone 2 (midterm):** all 14 screens with mock data and navigation, pulled forward from Sprints 3–4 ([T-035](tasks/T-035-milestone-2-screens.md)) | #36 |
+| Fri 4 – Sat 5 Dec | Security Rules v1, Firebase auth repository, Sprint 2 review and progress report | #11 |
 
 Sprints 3–6 are planned at sprint level above and broken into days at the start of each sprint.
 
